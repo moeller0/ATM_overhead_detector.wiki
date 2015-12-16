@@ -34,3 +34,5 @@ Negative example:
 ![Display of the data for an DOCSIS-based cable link](https://github.com/moeller0/ATM_overhead_detector/blob/master/documentation/noATM_quantization_example_cable_data.png)
 
 ![Display of the final result plot for an DOCSIS-based cable link](https://github.com/moeller0/ATM_overhead_detector/blob/master/documentation/noATM_quantization_example_cable_detector.png)
+
+Note how the stair fit actually has a negative slope, since this is "impossible" for ATM this is certainly not showing ATM cell quantization (and how could it, since it was measured over a DOCSIS cable link).
