@@ -22,7 +22,7 @@ In theory the minimum transfer time (or minimum RTT of many ICMP probes) should 
 Tl;dr:
 ## Examples
 
-The robust mean and the robust geometric mean are just men and geometric meant taken after excluding the N% of the data points at both extremes of the RTT distribution.
+The robust mean and the robust geometric mean are just men and geometric mean taken after excluding the 10% of the data points at both extremes of the RTT distribution (so in total this removes the most extreme 20%).
 Positive example:
 
 ![Display of the data for an ATM-based ADSL link](https://github.com/moeller0/ATM_overhead_detector/blob/master/documentation/ATM_quantisation_example_f1.tif)
