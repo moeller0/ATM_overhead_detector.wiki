@@ -36,3 +36,7 @@ Negative example:
 ![Display of the final result plot for an DOCSIS-based cable link](https://github.com/moeller0/ATM_overhead_detector/blob/master/documentation/noATM_quantization_example_cable_detector.png)
 
 Note how the stair fit actually has a negative slope, since this is "impossible" for ATM this is certainly not showing ATM cell quantization (and how could it, since it was measured over a DOCSIS cable link).
+
+Sidenote on DOCSIS networks according to Greg White of cablelabs:
+For downstream packets, the DOCSIS MAC header consists of the standard 6-byte MAC Header, plus 6 bytes for the DS EHDR and 5 bytes for the Downstream Privacy EH Element.   So, 17+14+4=35 bytes of per-packet overhead for a downstream DOCSIS MAC Frame.  
+For upstream packets, there will typically be only the 6-byte MAC Header, plus the 4 byte Upstream Privacy EH version 2 Element, so 10+14+4=28 bytes of per-packet overhead for an Upstream DOCSIS MAC Frame.
