@@ -1,4 +1,4 @@
-# Cummulative residuals for stair versus linear fitting for different known true encapsulations
+### Cummulative residuals for stair versus linear fitting for different known true encapsulations
 
     Residuals:                  Technology/Encapsulation (estimated overhead)
     stair-fit:     linear fit:   
