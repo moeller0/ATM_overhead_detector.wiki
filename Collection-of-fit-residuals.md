@@ -8,3 +8,4 @@
     4     181.1578        182.78         DOCSIS: (18)
     5      47.4706         60.5689       ATM/AAl5: PPPoE/LLC-SNAP (40), with competing traffic
     6      13.6802         40.5428       ATM/AAl5: PPPoE/LLC-SNAP (40), 5 and 6 are from the same link, with quiet network
+    7       2.1958         11.8965       ATM/AAl5: PPPoA, VC/Mux RFC-2364 (10)
