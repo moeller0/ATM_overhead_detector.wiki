@@ -16,5 +16,6 @@
 
     #   Residuals:     Residuals:        Technology/Encapsulation (estimated overhead)
         stair-fit:     linear fit:   
-    1     181.1578        182.78         DOCSIS: (18)
+    1     181.1578        182.78         DOCSIS: (18); false positive
     2       8.8542          9.4665       PTM/VDSL2: PPPoE VLAN PTM (34); false positive
+    3       2.6952          2.7314       PTM/VDSL2: PPPoE PTM (30?)
