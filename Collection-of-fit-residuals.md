@@ -19,3 +19,4 @@
     1     181.1578        182.78         DOCSIS: (18); false positive
     2       8.8542          9.4665       PTM/VDSL2: PPPoE VLAN PTM (34); false positive
     3       2.6952          2.7314       PTM/VDSL2: PPPoE PTM (30?)
+    4      11.3854         11.513        PTM/VDSL2: PPPoE PTM (30?) (Thanks https://github.com/hoverdead)
