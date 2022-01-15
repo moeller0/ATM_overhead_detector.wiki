@@ -98,7 +98,7 @@ ip6tables -t mangle -A FORWARD -p tcp -m tcp --tcp-flags SYN,RST SYN -m comment 
 
 Now, if we plug this into the numbers from above we get (note, MSS is the TCP/IP payload size, which in the IPv4 case is 40 bytes smaller than the ethernet payload):
 <code>
-100 * ((216+40) / (216+40+100)) = 68.3544303797 # as expected the through is smaller, since the fraction of overhead is simply larger
+100 * ((216+40) / (216+40+100)) = 68.3544303797 # as expected the throughput is smaller, since the fraction of overhead is simply larger
 </code>
 
 now, if we underestimated the per-packet-overhead we get:
@@ -115,7 +115,7 @@ here we do not get bufferbloat (since 32 << 68) but we sacrifice way to much thr
 
 So the proposal is to "optimize" shaper gross-rate and per-packet-overhead at the normal MSS value and then measure at a considerable smaller MSS to confirm whether both bufferbloat and throughput are still acceptable.
 
-Please note one additional challenge here: testing a saturating load with small(er) packets will result in a considerably higher rate of packets the router needs to process (e.g. if you switch from MSS 1460 to MSS 146 you can expect ~10 times as many packets) and not all routers are capable of saturating a link with small packets, so for this test it is essential to conform that the router does not run out of CPU cycles to process the data and as a consequence that the measured throughput is close to the theoretically expected throughput.
+Please note one additional challenge here: testing a saturating load with small(er) packets will result in a considerably higher rate of packets the router needs to process (e.g. if you switch from MSS 1460 to MSS 146 you can expect ~10 times as many packets) and not all routers are capable of saturating a link with small packets, so for this test it is essential to confirm that the router does not run out of CPU cycles to process the data and as a consequence that the measured throughput is close to the theoretically expected one.
 
 
 Please note to compare throughput measured with on-line speedtests with the theoretical prediction the following approximate formula can be used:
