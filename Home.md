@@ -64,7 +64,7 @@ Based on this information for GPON the Overhead on top of the MTU should be >= 1
 It is currently unclear to me, how to account for the variable length up- and downstream management information-messages that are send in-band with the user data (downstream looks relative benign, but upstream has too many moving parts).
 
 ## measuring overhead precisely is hard, but here is a quick and dirty approach of at least sanity checking a selected per-packet-overhead estimate
-This is from [the OpenWrt SQM Details wiki page](https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm-details#sqmlink_layer_adaptation_tab), but since I wrote it over there, I should be permitted to copy it over here, where I moght edit it further. It assumes one uses the per-packet-overhead as part of competent traffic shaping (which IMHO is the most probable use-case for wanting to deduce the per-packet-overhead in the first place).
+This is from [the OpenWrt SQM Details wiki page](https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm-details#sqmlink_layer_adaptation_tab), but since I wrote it over there, I can copy it over here, where I might edit it further. It assumes one uses the per-packet-overhead as part of competent traffic shaping (which IMHO is the most probable use-case for wanting to deduce the per-packet-overhead in the first place).
 
 Now, the real challenge with the shaper gross rate and the per-packet-overhead is that they are not independent; say a link has a true gross rate of 100 rate-units and a true per-packet-overhead of 100 bytes (numbers are unrealistic, but allow for easier math) and an payload size of 1000 bytes, the expected throughput at the ethernet payload level is:
 <code>
