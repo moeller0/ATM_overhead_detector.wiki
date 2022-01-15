@@ -62,3 +62,66 @@ So in essence DOCSIS users need to only account for 18 Bytes of ethernet overhea
 Overall GPON encapsulation seems not easily predictable (due to some potentially variable length per GTC frame), but at least is seems clear that (G)PON's GPON Encapsulation Method (GEM) will add 5 bytes to each ethernet packet, and will contain most ethernet overhead including the 4 byte Frame Check Sequence (FCS), the 6 byte destination MAC, the 6 byte source MAC, the 2 byte ethertype (total = 18 byte) and potentially one to two 4 byte VLAN tags. It will not include the 7 byte Preamble, the 1 byte start of frame delimiter (SFD), and the 12 byte inter frame gap (IFG) (total = 20 Byte).
 Based on this information for GPON the Overhead on top of the MTU should be >= 18+5 = 23 bytes (18+4+5 = 27 bytes with a single VLAN tag, or 18+4+4+5 = 31 Bytes with QinQ double VLAN tags).
 It is currently unclear to me, how to account for the variable length up- and downstream management information-messages that are send in-band with the user data (downstream looks relative benign, but upstream has too many moving parts).
+
+## measuring overhead precisely is hard, but here is a quick and dirty approach of at least sanity checking a selected per-packet-overhead estimate
+This is from [the OpenWrt SQM Details wiki page](https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm-details#sqmlink_layer_adaptation_tab), but since I wrote it over there, I should be permitted to copy it over here, where I moght edit it further. It assumes one uses the per-packet-overhead as part of competent traffic shaping (which IMHO is the most probable use-case for wanting to deduce the per-packet-overhead in the first place).
+
+Now, the real challenge with the shaper gross rate and the per-packet-overhead is that they are not independent; say a link has a true gross rate of 100 rate-units and a true per-packet-overhead of 100 bytes (numbers are unrealistic, but allow for easier math) and an payload size of 1000 bytes, the expected throughput at the ethernet payload level is:
+<code>
+gross-rate * ((payload-size) / (pay_load-size + per-packet-overhead))
+100 * ((1000) / (1000+100)) = 90.91
+</code>
+
+now, any combination of gross-shaper rate and per-packet-overhead, that results in a throughput <= 90.91 will effectively remove bufferbloat (that is not fully correct for downstream shaping, but the logic also holds if we aim for say, 90% of 90.91 instead).
+so in the extreme we can set the per-packet-overhead to 0 as long as we also set the shaper gross speed to 90.91:
+<code>
+90.91 * (1000+0) / (1000) = 90.91
+90.91 * ((1000) / (1000+0)) = 90.91
+</code>
+
+or the other way around, if we set the per-packet-overhead to an absurd 1000 bytes, we still will see the expected throughput if we also configure the shaper gross rate at 182:
+<code>
+90.91 * (1000+1000) / (1000) = 181.82
+181.82 * ((1000) / (1000+ 1000)) = 90.91
+</code>
+
+To sanity check whether a given combination of gross rate and per-packet-overhead seems sane (say, there is too little information about the true link properties available to make an educated guess) ione needs to repeat speedtests at different packet sizes. The following stanza added to /etc/firewall.user will use OpenWrt's MSS clamping to bidirectionally force the MTU to 216 (as e.g. Macosx will not accept smaller MSS values IIRC)
+
+<code>
+# special rules to allow MSS clamping for in and outbound traffic                                                                   
+# use ip6tables -t mangle -S ; iptables -t mangle -S to check                                                                       
+forced_MSS=216                                                                                                                      
+# affects both down- and upstream, egress seems to require at least 216                                                             
+iptables -t mangle -A FORWARD -p tcp -m tcp --tcp-flags SYN,RST SYN -m comment --comment "custom: Zone wan MTU fixing" -j TCPMSS --set-mss ${forced_MSS}                                                                                                               
+ip6tables -t mangle -A FORWARD -p tcp -m tcp --tcp-flags SYN,RST SYN -m comment --comment "custom6: Zone wan MTU fixing" -j TCPMSS  --set-mss ${forced_MSS}     
+</code>
+
+Now, if we plug this into the numbers from above we get (note, MSS is the TCP/IP payload size, which in the IPv4 case is 40 bytes smaller than the ethernet payload):
+<code>
+100 * ((216+40) / (216+40+100)) = 68.3544303797 # as expected the through is smaller, since the fraction of overhead is simply larger
+</code>
+
+now, if we underestimated the per-packet-overhead we get:
+<code>
+90.91 * ((216) / (216 +0)) = 90.91
+</code>
+since 90 >> 68 we will admit too much data into the link and will encounter bufferbloat.
+
+And the reverse error:
+<code>
+181.82 * ((216) / (216 + 1000)) = 32.2969736842
+</code>
+here we do not get bufferbloat (since 32 << 68) but we sacrifice way to much throughput.
+
+So the proposal is to "optimize" shaper gross-rate and per-packet-overhead at the normal MSS value and then measure at a considerable smaller MSS to confirm whether both bufferbloat and throughput are still acceptable.
+
+Please note one additional challenge here: testing a saturating load with small(er) packets will result in a considerably higher rate of packets the router needs to process (e.g. if you switch from MSS 1460 to MSS 146 you can expect ~10 times as many packets) and not all routers are capable of saturating a link with small packets, so for this test it is essential to conform that the router does not run out of CPU cycles to process the data and as a consequence that the measured throughput is close to the theoretically expected throughput.
+
+
+Please note to compare throughput measured with on-line speedtests with the theoretical prediction the following approximate formula can be used:
+<code>
+gross-rate * ((IP-packet-size - IP-header-size - TCP-header-size) / (IP-packet-size + per-packet-overhead))
+e.g. for an ethernet link (effectively 38B overhead) with a VLAN tag (4B) and PPPoE (6+2=8B), IPv4 (without options: 20B), TCP (with rfc 1323 timestamps: 20+12=32B) 
+one can expect ~93% throughput
+100 * ((1500 - 8 - 20 - 20 - 12) / (1500 + 38 + 4)) = 93.39
+</code>
