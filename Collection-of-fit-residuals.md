@@ -12,6 +12,7 @@
     6       2.1958         11.8965       1 : 5.42      ATM/AAL5: PPPoA, VC/Mux RFC-2364 (10)
     7       7.9245         26.8822       1 : 3.39      ATM/AAL5: Bridged, LLC/SNAP RFC-1483/2684 (32) (Thanks https://github.com/Strasedon)
     8       3.2921         18.8933       1 : 5.74      ATM/AAL5: PPPoE/LLC/SNAP (40) (Thanks https://github.com/FuzzyQuills)
+    9       2.4513         16.0693       1 : 6.56      ATM/AAL5: PPPoE/LLC/SNAP (40) (Thanks https://github.com/aversario)
 
 
 
