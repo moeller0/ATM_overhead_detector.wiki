@@ -13,8 +13,8 @@
     7       7.9245         26.8822       1 : 3.39      ATM/AAL5: Bridged, LLC/SNAP RFC-1483/2684 (32) (Thanks https://github.com/Strasedon)
     8       3.2921         18.8933       1 : 5.74      ATM/AAL5: PPPoE/LLC/SNAP (40) (Thanks https://github.com/FuzzyQuills)
     9       2.4513         16.0693       1 : 6.56      ATM/AAL5: PPPoE/LLC/SNAP (40) (Thanks https://github.com/aversario)
-    10       9.1704         13.9577       1 : 1.52      ATM/AAL5: IPoA, VC/Mux RFC-2684 (8) 1st hop (Thanks https://github.com/kaxapo)
-    11      13.1624         17.4524       1 : 1.33      ATM/AAL5: IPoA, VC/Mux RFC-2684 (8) 2nd hop (Thanks https://github.com/kaxapo)
+    10      9.1704         13.9577       1 : 1.52      ATM/AAL5: IPoA, VC/Mux RFC-2684 (8) 1st hop (Thanks https://github.com/kaxapo)
+    11     13.1624         17.4524       1 : 1.33      ATM/AAL5: IPoA, VC/Mux RFC-2684 (8) 2nd hop (Thanks https://github.com/kaxapo)
 
 
 ### non-ATM links
