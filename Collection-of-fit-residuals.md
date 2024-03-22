@@ -25,3 +25,4 @@
     2       8.8542          9.4665       1 : 1.07      PTM/VDSL2: PPPoE VLAN PTM (34); false positive
     3       2.6952          2.7314       1 : 1.01      PTM/VDSL2: PPPoE PTM (30?)
     4      11.3854         11.513        1 : 1.01      PTM/VDSL2: PPPoE PTM (30?) (Thanks https://github.com/hoverdead)
+    5       3.1606          3.2555       1 : 1.03      FTTH: unknown technology (likely GPON) and encapsulation
